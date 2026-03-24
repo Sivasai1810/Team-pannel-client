@@ -31,11 +31,18 @@ function StaffDashboard({ user, onLogout }) {
   };
 
   const handleUpdateProgress = async (formData) => {
-    await taskService.updateProgress({
-      taskId: selectedTask._id,
-      ...formData
-    });
-    fetchTasks();
+    try {
+      await taskService.updateProgress({
+        taskId: selectedTask._id,
+        workDone: formData.workDone,
+        progress: Number(formData.progress)
+      });
+      fetchTasks();
+    } catch (error) {
+      console.error('Progress update error:', error.response?.data || error.message);
+      alert(error.response?.data?.message || 'Failed to update progress');
+      throw error;
+    }
   };
 
   const handleViewDetails = (task) => {
